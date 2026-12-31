@@ -26,3 +26,7 @@ HyperOS 4 untuk perangkat ini belum dinyatakan tersedia atau kompatibel. Build t
 5. Uji boot, jaringan, kamera, audio, sensor, enkripsi, dan stabilitas sebelum rilis.
 
 Lihat `docs/RENCANA-PROYEK.md`, `docs/INVENTARIS-SUMBER.md`, dan `docs/PANDUAN-PENGUJIAN.md`.
+
+## Persiapan build HyperOS 4
+
+Daftar masukan, sumber kandidat, pemeriksaan teknis, dan gerbang keselamatan: [`docs/PERSIAPAN-BUILD-HYPEROS4.md`](docs/PERSIAPAN-BUILD-HYPEROS4.md).
