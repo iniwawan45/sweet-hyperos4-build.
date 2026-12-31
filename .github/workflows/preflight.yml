@@ -1,0 +1,41 @@
+name: Sweet source preflight
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'device/**'
+      - 'kernel/**'
+      - 'vendor/**'
+      - 'firmware/**'
+      - '.github/workflows/preflight.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required source directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for path in device kernel vendor; do
+            if [[ -d "$path" ]] && find "$path" -type f -not -name '.gitkeep' -print -quit | grep -q .; then
+              echo "FOUND: $path has files"
+            else
+              echo "MISSING/EMPTY: $path"
+              missing=1
+            fi
+          done
+          if [[ "$missing" -ne 0 ]]; then
+            echo 'Preflight failed: verified device/kernel/vendor sources are not present.'
+            echo 'This workflow does not compile a ROM.'
+            exit 1
+          fi
+          echo 'Directory presence check passed. Source compatibility still requires manual verification.'
