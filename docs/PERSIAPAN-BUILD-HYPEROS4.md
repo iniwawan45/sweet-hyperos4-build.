@@ -34,7 +34,7 @@ Tautan file:
 | --- | --- | --- |
 | ZIP base HyperOS 4 untuk sweet dari maintainer | `1_INPUT_ROM/HOS4.0.0.9_CN_Sweet_A17-vFINAL.zip` | Belum tersedia/terverifikasi |
 | Partisi referensi base sweet | `1_INPUT_ROM/reference_partitions/` | Belum tersedia/terverifikasi |
-| Arsip Fastboot donor Xiaomi 17 China | `2_PORT_ROM/pudding_images_OS4.0.0.9...` (nama keluaran downloader) | URL dan ukuran tertulis di skrip; belum diunduh dan checksum belum diverifikasi |
+| Arsip Fastboot donor Xiaomi 17 China | `2_PORT_ROM/pudding_images_OS4.0.4.0.XPCCNXM.tgz` (nama keluaran downloader) | URL dan ukuran tertulis di skrip; belum diunduh dan checksum belum diverifikasi |
 | Image donor hasil ekstrak | `2_PORT_ROM/extracted_port/` | Belum tersedia |
 | SELinux contexts | `3_BUILD_WORKSPACE/selinux_contexts/` | Belum tersedia |
 | Patch inputs dan framework hasil patch | `3_BUILD_WORKSPACE/patches/` | Belum lengkap; README meminta sejumlah masukan hasil kompilasi/patch manual |
