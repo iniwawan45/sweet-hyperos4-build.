@@ -1,1 +1,28 @@
-# sweet-hyperos4-build.
+# Proyek HyperOS 4 untuk Redmi Note 10 Pro (sweet)
+
+**Status: persiapan — belum ada ROM yang dibangun.**
+
+## Target perangkat
+- Perangkat: Xiaomi Redmi Note 10 Pro
+- Codename: `sweet`
+- Varian: Indonesia
+- RAM/penyimpanan: 8 GB / 128 GB
+- Basis saat ini: MIUI 14, Android 13
+- Versi firmware yang dilaporkan: `V14.0.2.0.TKFIDXM`
+- Bootloader: unlocked
+- Bahasa dokumentasi: Indonesia
+
+## Tujuan
+Meneliti kelayakan ROM berbasis HyperOS 4 untuk `sweet`, dengan fokus stabilitas, performa, Bahasa Indonesia, Google Play services, dan pengujian kompatibilitas.
+
+## Batasan penting
+HyperOS 4 untuk perangkat ini belum dinyatakan tersedia atau kompatibel. Build tidak boleh dimulai dengan device tree, kernel, vendor blobs, firmware, atau base ROM yang belum diverifikasi. Nama folder atau workflow saja tidak menghasilkan ROM.
+
+## Tahapan
+1. Verifikasi sumber device tree, kernel, vendor blobs, firmware, dan base ROM.
+2. Cocokkan versi Android, partisi, kernel, vendor interface, dan firmware.
+3. Siapkan konfigurasi build dan workflow cloud setelah sumber lengkap.
+4. Kompilasi, lalu periksa hasil build dan log.
+5. Uji boot, jaringan, kamera, audio, sensor, enkripsi, dan stabilitas sebelum rilis.
+
+Lihat `docs/RENCANA-PROYEK.md`, `docs/INVENTARIS-SUMBER.md`, dan `docs/PANDUAN-PENGUJIAN.md`.
