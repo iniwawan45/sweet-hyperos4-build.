@@ -17,6 +17,11 @@ Metadata yang terlihat:
 - Landing page menyebut pemindaian malware SourceForge selesai.
 - Google Drive mirror ID yang dicantumkan pada posting Telegram: `1o_teliQq6llEWEnQmP-DQw32Z9PDGpOG`.
 
+Pemeriksaan lanjutan 2027-01-01:
+- Pencarian web dengan nama arsip persis dan istilah checksum/SHA-256 tidak menemukan checksum resmi yang dapat diverifikasi.
+- Listing SourceForge tetap menampilkan file 4.5 GB dan tanggal modifikasi 2026-03-05.
+- Ini bukan bukti checksum tidak pernah diterbitkan; hanya berarti belum ditemukan dalam sumber yang diperiksa.
+
 Penting: status pemindaian malware SourceForge bukan validasi integritas kriptografis. Arsip belum diunduh dan SHA-256 belum dihitung. Belum ada bukti bahwa file ZIP yang tersimpan di mirror identik dengan yang ada di SourceForge.
 
 ## Metadata dari posting maintainer
@@ -53,7 +58,7 @@ Dokumen tersebut mendahului port Android 16 tanggal Maret 2026. Karena itu, inst
 ## Hal yang masih belum terverifikasi
 
 1. Unduhan ZIP lengkap belum dilakukan dalam audit ini.
-2. SHA-256 lokal belum dihitung; belum ada checksum tepercaya dari maintainer.
+2. SHA-256 lokal belum dihitung; belum ada checksum tepercaya dari maintainer yang ditemukan.
 3. Isi ZIP belum diekstrak atau diperiksa: updater-script, metadata device, dynamic partitions, firmware/vendor requirements, payload, dan recovery compatibility.
 4. Kompatibilitas khusus model M2101K6G dengan firmware V14.0.2.0.TKFIDXM belum dibuktikan.
 5. Lisensi/izin distribusi base ROM dan proprietary blobs belum didokumentasikan.
