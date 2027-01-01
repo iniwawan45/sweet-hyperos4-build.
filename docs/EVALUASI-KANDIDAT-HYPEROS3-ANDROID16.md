@@ -115,3 +115,34 @@ Kanal juga mencantumkan:
 Kandidat Indonesia OS3.0.1.0.WNRIDXM tetap paling sesuai secara label regional untuk target pengguna, tetapi prosedur instalasinya belum terverifikasi untuk rilis tersebut. Recovery R11.3_2 adalah lead pemeriksaan, bukan rekomendasi instalasi final. Kandidat EEA/China/Global tetap pembanding, bukan pilihan otomatis.
 
 Gerbang build tetap HOLD: ZIP belum diperiksa byte-per-byte, checksum belum cocok, dan belum ada konfirmasi maintainer atas recovery/firmware/instalasi spesifik perangkat. Belum ada ROM hasil build atau artefak yang dapat diberikan.
+
+
+## Pemeriksaan sumber GitHub AOSP tambahan (bukan donor HyperOS)
+
+Ditemukan dan dibaca beberapa repositori publik untuk perangkat `sweet`:
+
+1. `CandyTrees/device_xiaomi_sweet`, branch `lineage-23.2`
+   - `lineage_sweet.mk` mengidentifikasi produk sebagai Redmi Note 10 Pro / `sweet`, tetapi mewarisi konfigurasi AxionAOSP dan LineageOS.
+   - Build fingerprint di file tersebut adalah MIUI 14 Android 13 Global (`V14.0.9.0.TKFMIXM`), bukan firmware Indonesia pengguna `V14.0.2.0.TKFIDXM`.
+   - `BoardConfig.mk` mewarisi `device/xiaomi/sm6150-common` dan memasukkan `vendor/xiaomi/sweet/BoardConfigVendor.mk`.
+   - Lisensi file yang diperiksa menyatakan SPDX Apache-2.0.
+   - Ini sumber AOSP yang relevan untuk memahami perangkat, tetapi bukan device tree HyperOS dan tidak dapat otomatis dipakai sebagai sumber port.
+
+2. `CandyTrees/vendor_xiaomi_sweet`, branch `lineage-23.2`
+   - Repositori vendor terdeteksi, tetapi file proprietary manifest yang dicari tidak ditemukan pada path yang diuji.
+   - Isi, asal blob, lisensi redistribusi, dan kecocokannya dengan ROM Garnet ID belum diverifikasi. Jangan salin ke proyek port.
+
+3. `tbyool/android_kernel_xiaomi_sm6150`, branch `17.0`
+   - Makefile mengidentifikasi kernel Linux 4.14.357 dan SPDX GPL-2.0.
+   - Branch bernama `17.0`, bukan bukti bahwa ini kernel Strix 4.14.356 yang dibundel dalam port HyperOS 3 Indonesia.
+   - Tidak ada bukti bahwa kernel ini cocok dengan vendor/boot image port tersebut. Tidak dipilih sebagai dependency.
+
+4. `Rattenfangers1/strix_sweet_sm6150`, branch `A16-HOS/OOS`
+   - Workflow yang dibaca membangun kernel melalui `vendor/sweet_defconfig`, bukan ROM lengkap.
+   - Metadata lisensi dan commit yang dipakai oleh port ID belum terikat/terkonfirmasi. Tetap hanya lead audit.
+
+### Dampak untuk build
+
+Tidak ada repositori di atas yang dapat menggantikan donor Garnet ID, vendor port, atau source Strix yang benar-benar digunakan oleh maintainer. Menggabungkan device tree AOSP, vendor LineageOS, dan kernel Strix tanpa pemetaan partisi, ABI, modules, sepolicy, init, firmware, dan boot image akan berisiko menghasilkan ROM gagal boot atau merusak data.
+
+Karena itu, `sources.lock.json` sengaja tetap tidak diisi dengan tebakan. Preflight harus tetap gagal/HOLD sampai sumber tepat, commit, lisensi/izin, dan checksum arsip aktual tersedia. Tidak ada build ROM yang dijalankan dari campuran source yang belum terbukti cocok.
