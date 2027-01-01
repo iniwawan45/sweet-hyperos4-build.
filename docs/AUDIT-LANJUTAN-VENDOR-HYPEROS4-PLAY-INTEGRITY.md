@@ -131,3 +131,29 @@ Audit ulang kandidat `cortenaos-devices/vendor_xiaomi_sweet`:
 - Karena itu vendor kandidat tetap **DITOLAK UNTUK BUILD SAAT INI**; jangan isi `sources.vendor` dengan tebakan atau branch yang tidak cocok.
 
 Status keseluruhan tidak berubah: belum ada basis HyperOS 4 Android 17 dan donor yang dapat diverifikasi, belum ada vendor Android 17 yang lolos audit, belum ada build yang dijalankan, dan belum ada ZIP ROM. Preflight yang gagal adalah pengaman manifest, bukan hasil kompilasi.
+
+
+## 10. Verifikasi identitas perangkat dan firmware Indonesia
+
+Dokumentasi perangkat LineageOS yang diperiksa mencantumkan:
+- Codename: `sweet`.
+- Model: `M2101K6G` dan `M2101K6R`.
+- Varian Indonesia: firmware `V14.0.2.0.TKFIDXM`.
+- Paket firmware/ROM resmi yang dicantumkan dokumentasi: `miui_SWEETIDGlobal_V14.0.2.0.TKFIDXM_df828d33c5_13.0.zip`.
+
+Sumber dokumentasi:
+https://github.com/LineageOS/lineage_wiki/blob/main/_data/devices/sweet_variant1.yml
+
+Catatan: ini mengonfirmasi bahwa string firmware yang dilaporkan cocok dengan entri Indonesia untuk perangkat sweet. Ini **bukan** instruksi untuk mem-flash paket tersebut, bukan verifikasi kondisi firmware yang saat ini terpasang, dan bukan bukti kompatibilitas vendor Android 17.
+
+## 11. Pencarian ulang sumber HyperOS 4 dan vendor
+
+Pencarian ulang pada 1 Januari 2027 masih menemukan video yang mengklaim HyperOS 4.0.0.9 CN untuk sweet, tetapi deskripsinya masih memakai placeholder unduhan `[ADD ROM DOWNLOAD LINK HERE]`. Tidak ada arsip yang dapat diunduh, checksum, manifest partisi, atau repositori sumber yang bisa dikunci. Maka klaim itu tetap bukan input build yang sah.
+
+Pencarian repositori GitHub dengan istilah vendor sweet Android 17 juga belum menghasilkan vendor repository yang dapat diverifikasi sebagai cocok untuk target ini. Kandidat vendor yang sebelumnya ditemukan tetap belum memenuhi bukti kompatibilitas dan izin redistribusi.
+
+Sumber pembanding Android 17:
+- crDroid menyediakan halaman perangkat sweet untuk versi 13 / Android 17: https://www.crdroid.net/sweet/13
+- Ini adalah alternatif AOSP/Lineage-derived, **bukan** HyperOS 4 dan tidak mengubah target proyek.
+
+**Keputusan:** tetap HOLD untuk build HyperOS 4. Jangan mengisi vendor/base/donor dengan sumber tebakan. Langkah yang masih sah adalah meminta/menemukan arsip dan source dari maintainer port yang benar-benar dapat diatribusikan, lalu mengaudit hash, partisi, firmware, dependensi, dan izin sebelum build.
