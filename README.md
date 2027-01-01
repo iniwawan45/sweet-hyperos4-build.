@@ -33,6 +33,10 @@ Daftar masukan wajib dari maintainer dan syarat untuk membuka status HOLD: [`doc
 
 Daftar masukan, sumber kandidat, pemeriksaan teknis, dan gerbang keselamatan: [`docs/PERSIAPAN-BUILD-HYPEROS4.md`](docs/PERSIAPAN-BUILD-HYPEROS4.md).
 
+## Audit sumber porting Android 17
+
+Temuan repositori kandidat device tree, kernel, vendor, dan penghalang porting terbaru: [`docs/STATUS-PORTING-HYPEROS4-ANDROID17.md`](docs/STATUS-PORTING-HYPEROS4-ANDROID17.md).
+
 ## Audit lanjutan keamanan sumber
 
 Hasil pemeriksaan skrip port, pengunduh donor, dan installer: [`docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md`](docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md). Status terbaru sumber publik: [`docs/STATUS-SUMBER-TERBARU.md`](docs/STATUS-SUMBER-TERBARU.md). Alternatif Android 17 yang memiliki paket dan checksum resmi (bukan HyperOS): [`docs/ALTERNATIF-ANDROID17-CRDROID.md`](docs/ALTERNATIF-ANDROID17-CRDROID.md). Status tetap HOLD; jangan build atau flash sebelum sumber dan risiko diperbaiki.
