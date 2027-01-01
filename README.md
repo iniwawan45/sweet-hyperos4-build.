@@ -27,7 +27,9 @@ HyperOS 4 untuk perangkat ini belum dinyatakan tersedia atau kompatibel. Build t
 
 Lihat `docs/RENCANA-PROYEK.md`, `docs/INVENTARIS-SUMBER.md`, dan `docs/PANDUAN-PENGUJIAN.md`.
 
-Daftar masukan wajib dari maintainer dan syarat untuk membuka status HOLD: [`docs/INPUT-WAJIB-DARI-MAINTAINER.md`](docs/INPUT-WAJIB-DARI-MAINTAINER.md).\n\nManifest sumber yang harus diisi dan dipin ke commit/checksum: [`sources.lock.json`](sources.lock.json). Pemeriksa otomatis: [`tools/check_source_manifest.py`](tools/check_source_manifest.py). Workflow preflight hanya memeriksa kelengkapan awal; bukan kompilasi ROM.
+Daftar masukan wajib dari maintainer dan syarat untuk membuka status HOLD: [`docs/INPUT-WAJIB-DARI-MAINTAINER.md`](docs/INPUT-WAJIB-DARI-MAINTAINER.md).
+
+Manifest sumber yang harus diisi dan dipin ke commit/checksum: [`sources.lock.json`](sources.lock.json). Pemeriksa otomatis: [`tools/check_source_manifest.py`](tools/check_source_manifest.py). Workflow preflight hanya memeriksa kelengkapan awal; bukan kompilasi ROM.
 
 ## Persiapan build HyperOS 4
 
