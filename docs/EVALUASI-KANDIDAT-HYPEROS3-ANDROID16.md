@@ -166,3 +166,36 @@ https://github.com/XiaomiFirmwareUpdater/xmfirmwareupdater.github.io/tree/main/p
 Port Sweet yang sudah ditemukan masih tercatat memakai basis `OS3.0.1.0.WNRIDXM` Garnet ID dan kernel Strix 4.14.356. Tidak ditemukan repositori publik GitHub yang dapat diikat secara meyakinkan ke akun `@mhddonip` atau sumber lengkap port tersebut. Pencarian repositori dan kode tidak menghasilkan source tree HyperOS Sweet yang dapat dibangun.
 
 Konsekuensi: versi Garnet lebih baru tidak otomatis berarti port Sweet lebih baru atau aman diperbarui. Jangan mengganti donor, vendor, kernel, firmware, atau recovery berdasarkan nomor versi semata.
+
+
+## Pembaruan recovery dan artefak kernel (audit lanjutan)
+
+### OrangeFox resmi untuk sweet
+
+Halaman perangkat resmi OrangeFox untuk `sweet` kini mencantumkan:
+- OrangeFox R12.0_2
+- Status Stable
+- Dirilis 22 Mei 2026
+- Maintainer: Mostafameesr
+- Instruksi halaman: flash paket ZIP rilis tersebut, bukan hanya image recovery di dalam ZIP.
+
+URL halaman:
+https://orangefox.download/device/sweet
+
+Ini lebih baru dan berstatus stabil dibanding rekomendasi tidak resmi R11.1_7 yang tercantum di pengumuman port HyperOS ID. Namun, status stabil OrangeFox untuk perangkat `sweet` **tidak otomatis membuktikan** kompatibilitas dengan port OS3.0.1.0.WNRIDXM. Sebelum memasang recovery atau ROM, maintainer port perlu mengonfirmasi recovery yang tepat untuk rilis tersebut. Jangan gunakan langkah wipe/format dari panduan lama sebagai instruksi final.
+
+### Artefak kernel Strix
+
+Tautan artefak kernel yang ditautkan langsung dari pengumuman Strix mengarah ke:
+`STRIX-Interstellar-MIUI-OOS-07032026-1530.zip`
+SourceForge menampilkan nama berkas dan maintainer Interstellar Project. Halaman unduh tidak menyediakan checksum SHA-256 yang dapat diverifikasi pada audit ini. Ini adalah binary kernel, bukan source tree lengkap; tidak cukup untuk membangun ROM penuh atau membuktikan bahwa binary tersebut identik dengan kernel yang tertanam pada ZIP port ID.
+
+URL:
+https://sourceforge.net/projects/interstellar-project/files/Kernel/MIUI-OOS/STRIX-Interstellar-MIUI-OOS-07032026-1530.zip/download
+
+### Kesimpulan operasional
+
+1. R12.0_2 Stable adalah kandidat recovery perangkat yang paling kuat secara status resmi, tetapi tetap menunggu konfirmasi maintainer port untuk kombinasi ROM tertentu.
+2. Kernel Strix ZIP yang ditemukan hanya artefak binary; jangan mengganti kernel bawaan port atau memasukkannya sebagai source dependency.
+3. Panduan instalasi port yang tertaut masih bertanggal 24 Mei 2025 dan menyebut OrangeFox R11.1_7. Panduan tersebut tidak cukup untuk memvalidasi prosedur instalasi rilis Android 16 tahun 2026.
+4. Belum ada source tree lengkap, checksum arsip port, atau izin/sumber donor terverifikasi yang cukup untuk menjalankan build ROM yang dapat dipertanggungjawabkan.
