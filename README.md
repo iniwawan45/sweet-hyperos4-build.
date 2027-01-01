@@ -33,6 +33,10 @@ Daftar masukan wajib dari maintainer dan syarat untuk membuka status HOLD: [`doc
 
 Daftar masukan, sumber kandidat, pemeriksaan teknis, dan gerbang keselamatan: [`docs/PERSIAPAN-BUILD-HYPEROS4.md`](docs/PERSIAPAN-BUILD-HYPEROS4.md).
 
+## Baseline sumber Android 17 untuk perangkat
+
+Device tree sweet, common tree SM6150, dan kernel resmi crDroid Android 17 beserta commit yang diperiksa: [`docs/ANDROID17-SOURCE-BASELINE.md`](docs/ANDROID17-SOURCE-BASELINE.md). Ini baseline AOSP/crDroid untuk referensi perangkat, bukan base HyperOS 4.
+
 ## Audit sumber porting Android 17
 
 Temuan repositori kandidat device tree, kernel, vendor, dan penghalang porting terbaru: [`docs/STATUS-PORTING-HYPEROS4-ANDROID17.md`](docs/STATUS-PORTING-HYPEROS4-ANDROID17.md).
