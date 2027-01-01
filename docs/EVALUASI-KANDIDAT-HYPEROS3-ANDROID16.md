@@ -134,7 +134,7 @@ Ditemukan dan dibaca beberapa repositori publik untuk perangkat `sweet`:
 
 3. `tbyool/android_kernel_xiaomi_sm6150`, branch `17.0`
    - Makefile mengidentifikasi kernel Linux 4.14.357 dan SPDX GPL-2.0.
-   - Branch bernama `17.0`, bukan bukti bahwa ini kernel Strix 4.14.356 yang dibundel dalam port HyperOS 3 Indonesia.
+   - Branch bernama `17.0`, bukan bukti bahwa ini kernel Strix 4.14.356 yang dibundel dalam port HyperOS 3.
    - Tidak ada bukti bahwa kernel ini cocok dengan vendor/boot image port tersebut. Tidak dipilih sebagai dependency.
 
 4. `Rattenfangers1/strix_sweet_sm6150`, branch `A16-HOS/OOS`
@@ -201,74 +201,19 @@ https://sourceforge.net/projects/interstellar-project/files/Kernel/MIUI-OOS/STRI
 4. Belum ada source tree lengkap, checksum arsip port, atau izin/sumber donor terverifikasi yang cukup untuk menjalankan build ROM yang dapat dipertanggungjawabkan.
 
 
-## Koreksi atribusi vendor dan jalur sumber port Indonesia (audit 1 Januari 2027)
 
-### Kredit vendor yang benar
+## Percobaan unduh dan ekstraksi arsip ROM (1 Januari 2027)
 
-Halaman Credits yang ditautkan langsung dari pengumuman port Indonesia OS3.0.1.0.WNRIDXM menyebut:
-- `@Yar_Zloy`: vendor
-- `@TheRealModder`: skrip instalasi ZIP
-- `@dulquersalmaan22`: Leica Camera 6.1
-- `@AmbadeuZ`: banner
+Atas permintaan pengguna, dilakukan percobaan pengunduhan langsung ke lingkungan kerja untuk arsip:
+`Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip`
 
-Dengan demikian, atribusi sebelumnya yang menghubungkan vendor port Indonesia dengan `@llxcd_EGy` tidak didukung oleh halaman kredit rilis Indonesia. `@llxcd_EGy` disebut sebagai vendor untuk beberapa port lain (CraftyOS/XiaomiEU/China) pada kanal yang sama; itu tidak membuktikan bahwa vendor tersebut dipakai oleh port Indonesia ini.
+URL yang dicoba:
+https://sourceforge.net/projects/interstellar-project/files/ROM/Sweet/HyperOS%203.0/Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip/download
 
-Sumber kredit rilis:
-https://telegra.ph/Credits-03-05-6
+Hasil percobaan:
+- Pemeriksaan konektivitas HTTP gagal sebelum transfer dimulai karena resolver DNS lingkungan kerja tidak dapat menyelesaikan `sourceforge.net` (`curl: (6) Could not resolve host: sourceforge.net`).
+- Tidak ada byte arsip yang berhasil diterima; tidak ada berkas ZIP lokal yang dihasilkan.
+- Karena arsip tidak tersedia, ekstraksi, uji integritas ZIP, inventaris isi, pemeriksaan updater-script, pemetaan partisi, dan perhitungan SHA-256 belum dapat dilakukan.
+- Ini adalah hambatan jaringan lingkungan eksekusi, bukan bukti bahwa URL atau arsip di SourceForge rusak.
 
-### Jalur kontak dan source discovery
-
-- Pengumuman ROM Indonesia mengarahkan dukungan ke grup Interstellar Project Discussion: https://t.me/InterstellarProjectDiscussion
-- Pemilik/maintainer SourceForge yang tercantum adalah `muhammaddoni007`; pengumuman menyebut pembuat port `@mhddonip`.
-- Pencarian repositori dan kode GitHub untuk `Yar_Zloy`, `mhddonip`, dan `llxcd_EGy` tidak menemukan source tree publik yang dapat dibuktikan sebagai vendor port Indonesia.
-- Repositori vendor publik seperti `TheMuppets/proprietary_vendor_xiaomi_sweet` berada pada jalur LineageOS/AOSP. Itu bukan bukti vendor Garnet/HyperOS yang digunakan dalam port Indonesia, sehingga tidak dimasukkan ke manifest build HyperOS.
-- Device tree dan vendor AOSP `sweet` yang tersedia tetap hanya referensi perangkat; bukan source tree HyperOS port.
-
-### Keputusan build
-
-Status tetap HOLD. Tidak boleh mengisi URL vendor atau donor dengan tebakan, menyalin vendor dari port lain tanpa izin/kompatibilitas, atau menganggap binary ZIP sebagai source. Jalur paling langsung untuk menghilangkan hambatan adalah memperoleh dari pembuat port atau pemberi kredit vendor: source/manifest yang tepat, commit/tag, lisensi/izin redistribusi, dan checksum artefak yang cocok dengan rilis Indonesia OS3.0.1.0.WNRIDXM. Sampai itu tersedia, tidak ada dasar teknis untuk menghasilkan build baru yang setara dan aman.
-
-
-## Verifikasi langsung halaman kredit dan kanal dukungan (1 Januari 2027)
-
-Halaman Credits yang dibuka dari tautan nomor 102 pada posting rilis Telegram OS3.0.1.0.WNRIDXM mengonfirmasi:
-- `@Yar_Zloy` — vendor.
-- `@TheRealModder` — skrip instalasi ZIP.
-- `@dulquersalmaan22` — Leica Camera 6.1.
-- `@AmbadeuZ` — banner.
-
-Ini mengonfirmasi atribusi vendor yang dipakai dalam bagian audit sebelumnya. Kanal dukungan yang ditautkan oleh posting rilis adalah `@InterstellarProjectDiscussion` (610 anggota saat halaman dibuka). Pengumuman rilis sendiri menyatakan pembuat port `@mhddonip`, base Garnet Indonesia, Android 16, dan kernel bawaan Strix 4.14.356.
-
-Sumber:
-- Pengumuman rilis dan tautan terkait: https://t.me/s/RedmiNote10ProChannel/2562
-- Halaman Credits: https://telegra.ph/Credits-03-05-6
-- Kanal dukungan: https://t.me/InterstellarProjectDiscussion
-
-Pencarian sumber publik belum menghasilkan repositori vendor atau manifest yang dapat dipastikan milik `@Yar_Zloy` untuk rilis ini. Kanal dukungan merupakan jalur kontak yang ditemukan, bukan bukti bahwa source sudah diperoleh. Status build tetap HOLD sampai sumber, commit, lisensi/izin, dan checksum artefak yang tepat tersedia.
-
-
-## Upaya pengambilan source langsung (1 Januari 2027)
-
-### Yang dapat diambil secara publik
-
-1. Rilis port Indonesia tersedia sebagai binary ZIP di SourceForge:
-   `Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip` (4.5 GB).
-   Halaman unduh menyebut pemeriksaan malware SourceForge, tetapi tidak memaparkan checksum SHA-256 atau source tree. Pemeriksaan malware bukan verifikasi integritas kriptografis atau bukti boot berhasil.
-2. Tautan Google Drive mirror dari posting Telegram dapat dibuka sebagai URL, tetapi tidak dapat diperiksa isinya melalui browser riset ini.
-3. Halaman instruksi instalasi yang ditautkan rilis berumur 24 Mei 2025. Isinya meminta OrangeFox 11.1_7 dan operasi wipe/format; tanggalnya mendahului port Android 16 2026 sehingga tidak diperlakukan sebagai panduan instalasi tervalidasi untuk rilis ini.
-4. Halaman Credits mengonfirmasi `@Yar_Zloy` sebagai penyedia vendor dan `@TheRealModder` sebagai pembuat skrip instalasi ZIP.
-5. Kanal dukungan publik yang ditautkan adalah `@InterstellarProjectDiscussion`.
-
-### Pemeriksaan akun GitHub TheReal-Modder
-
-Akun GitHub `TheReal-Modder` mempunyai repositori halaman profil/situs. README dan halaman HTML yang diperiksa hanya berisi deskripsi mod game PUBG/Unreal Engine dan tautan Telegram generik; tidak ada source Android, vendor Sweet, atau skrip installer ROM yang dapat diidentifikasi. Repositori tersebut bukan sumber yang cocok untuk proyek ini.
-
-### Batas pengambilan saat ini
-
-- Belum ada tautan repositori vendor dari `@Yar_Zloy` yang ditemukan pada pencarian publik GitHub.
-- Belum ada source installer dari `@TheRealModder` yang ditemukan.
-- Belum ada checksum resmi/terverifikasi untuk ZIP port.
-- Binary ROM 4.5 GB belum diunduh atau diekstrak dalam lingkungan build ini; karena itu tidak ada klaim pemeriksaan isi, signature, payload, atau checksum.
-- Tidak ada akses untuk mengirim pesan atas nama pengguna ke Telegram atau meminta file privat dari kontributor.
-
-**Kesimpulan:** sumber publik yang tersedia telah ditelusuri sampai tautan rilis, credits, panduan, kanal dukungan, dan repositori GitHub yang terkait nama pembuat skrip. Belum ada bahan source yang sah dan cocok untuk membangun ulang ROM. Status tetap HOLD; jangan mengisi source manifest dengan URL tebakan atau mengeksekusi skrip ZIP yang belum diperiksa.
+Status tetap HOLD. Tidak ada klaim bahwa ROM telah diunduh, diekstrak, diverifikasi, dibangun, atau diuji. Langkah berikutnya adalah memperoleh arsip melalui jalur unduh yang dapat diakses, kemudian memverifikasi SHA-256 dan struktur sebelum menjalankan atau memasang apa pun.
