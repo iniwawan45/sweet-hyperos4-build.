@@ -35,4 +35,4 @@ Daftar masukan, sumber kandidat, pemeriksaan teknis, dan gerbang keselamatan: [`
 
 ## Audit lanjutan keamanan sumber
 
-Hasil pemeriksaan skrip port, pengunduh donor, dan installer: [`docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md`](docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md). Status terbaru sumber publik: [`docs/STATUS-SUMBER-TERBARU.md`](docs/STATUS-SUMBER-TERBARU.md). Status tetap HOLD; jangan build atau flash sebelum sumber dan risiko diperbaiki.
+Hasil pemeriksaan skrip port, pengunduh donor, dan installer: [`docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md`](docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md). Status terbaru sumber publik: [`docs/STATUS-SUMBER-TERBARU.md`](docs/STATUS-SUMBER-TERBARU.md). Alternatif Android 17 yang memiliki paket dan checksum resmi (bukan HyperOS): [`docs/ALTERNATIF-ANDROID17-CRDROID.md`](docs/ALTERNATIF-ANDROID17-CRDROID.md). Status tetap HOLD; jangan build atau flash sebelum sumber dan risiko diperbaiki.
