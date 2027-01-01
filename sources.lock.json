@@ -26,17 +26,17 @@
     },
     "device_tree": {
       "kind": "git",
-      "url": "",
-      "ref": "",
-      "commit": "",
-      "license": ""
+      "url": "https://github.com/crdroidandroid/android_device_xiaomi_sweet.git",
+      "ref": "17.0",
+      "commit": "dadfcf1ff3c3619b5a42cd51504dac0c5ae887f1",
+      "license": "Upstream file headers; no repository-wide LICENSE file found; review per-file notices"
     },
     "kernel": {
       "kind": "git",
-      "url": "",
-      "ref": "",
-      "commit": "",
-      "license": ""
+      "url": "https://github.com/crdroidandroid/android_kernel_xiaomi_sm6150.git",
+      "ref": "17.0",
+      "commit": "c7d92ebbea592adaf501dbaefa060f7d37aff9f7",
+      "license": "GPL-2.0 (kernel COPYING file; individual file exceptions may apply)"
     },
     "vendor": {
       "kind": "git",
@@ -47,14 +47,18 @@
     },
     "common": {
       "kind": "git",
-      "url": "",
-      "ref": "",
-      "commit": "",
-      "license": ""
+      "url": "https://github.com/crdroidandroid/android_device_xiaomi_sm6150-common.git",
+      "ref": "17.0",
+      "commit": "1e648e4646f830679459b3b4da783affedf014d8",
+      "license": "Upstream file headers; no repository-wide LICENSE file found; review per-file notices"
     }
   },
   "notes": [
-    "Template only. Empty values are intentional and keep the project on HOLD.",
+    "Android 17 open-source baseline references are pinned to verified immutable upstream commits.",
+    "These crDroid/AOSP sources are a development baseline only, not a HyperOS 4 base or donor.",
+    "Device tree and common tree have no repository-wide LICENSE file in inspected branch roots; inspect per-file copyright/license headers before redistribution.",
+    "Vendor proprietary dependencies are referenced by upstream manifests on crdroid-gitlab and remain intentionally unlocked pending access, commit pinning, and redistribution permission review.",
+    "HyperOS 4 base and donor archive fields remain empty intentionally; no build or release is authorized.",
     "Do not add proprietary blobs, keyboxes, tokens, or credentials to this repository.",
     "Every archive SHA-256 must be independently verified against a trusted maintainer-published value."
   ]
