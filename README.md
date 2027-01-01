@@ -27,6 +27,8 @@ HyperOS 4 untuk perangkat ini belum dinyatakan tersedia atau kompatibel. Build t
 
 Lihat `docs/RENCANA-PROYEK.md`, `docs/INVENTARIS-SUMBER.md`, dan `docs/PANDUAN-PENGUJIAN.md`.
 
+Daftar masukan wajib dari maintainer dan syarat untuk membuka status HOLD: [`docs/INPUT-WAJIB-DARI-MAINTAINER.md`](docs/INPUT-WAJIB-DARI-MAINTAINER.md).
+
 ## Persiapan build HyperOS 4
 
 Daftar masukan, sumber kandidat, pemeriksaan teknis, dan gerbang keselamatan: [`docs/PERSIAPAN-BUILD-HYPEROS4.md`](docs/PERSIAPAN-BUILD-HYPEROS4.md).
