@@ -53,11 +53,13 @@ def main() -> int:
             print(f" - {item}")
         return 1
     if missing:
-        print("HOLD: source manifest is a template; no build is authorized.")
+        print("HOLD: source manifest is incomplete; no build is authorized.")
         print("Missing verified fields:")
         for item in missing:
             print(f" - {item}")
-        return 0
+        # A HOLD must fail CI; otherwise GitHub Actions can show a misleading
+        # green check for a project that is not build-ready.
+        return 2
 
     print("Manifest fields are populated. This is NOT proof of compatibility or permission.")
     print("Manual checksum, provenance, license, device compatibility, and safety review is still required.")
