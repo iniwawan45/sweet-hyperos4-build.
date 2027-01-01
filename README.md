@@ -50,3 +50,5 @@ Hasil pemeriksaan skrip port, pengunduh donor, dan installer: [`docs/AUDIT-LANJU
 ## Baseline Android 17 untuk sweet
 
 Hasil pemeriksaan menemukan rilis crDroid 17.0 untuk Redmi Note 10 Pro (`sweet`) dan referensi device tree/common/kernel Android 17. Ini baseline AOSP pihak ketiga, **bukan HyperOS 4**. Rincian commit, batas kompatibilitas, dan dependensi proprietary: [docs/BASELINE-ANDROID17-CRDROID-SWEET.md](docs/BASELINE-ANDROID17-CRDROID-SWEET.md).
+
+Audit vendor kandidat, klaim port HyperOS 4 yang belum memiliki tautan unduhan terverifikasi, dan masalah Play Integrity: [docs/AUDIT-LANJUTAN-VENDOR-HYPEROS4-PLAY-INTEGRITY.md](docs/AUDIT-LANJUTAN-VENDOR-HYPEROS4-PLAY-INTEGRITY.md).
