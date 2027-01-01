@@ -86,3 +86,26 @@ Jadi jangan menyamakan HyperOS 3/Android 15 atau port Android 16 dengan HyperOS 
 ## 6. Kesimpulan pembaruan
 
 Pencarian lanjutan menemukan beberapa basis Android 17 AOSP yang lebih nyata untuk sweet, tetapi belum menemukan arsip HyperOS 4 yang sumbernya, checksum, partisi, vendor, dan instruksi maintainer dapat diverifikasi. Proyek HyperOS 4 tetap HOLD; jangan mengganti target diam-diam menjadi AOSP atau HyperOS 3.
+
+
+## 7. Verifikasi ulang GitHub Actions — 1 Januari 2027
+
+Run preflight #20:
+- Run ID: `53068073404`
+- URL: https://github.com/iniwawan45/sweet-hyperos4-build./actions/runs/53068073404
+- Checkout repository: berhasil.
+- Validasi sintaks dan JSON: berhasil.
+- Verifikasi tiga pinned upstream Git refs: berhasil.
+- Validasi source manifest: gagal dengan status HOLD karena sumber wajib belum lengkap.
+- Langkah pelaporan source tree dilewati.
+- Artifact workflow: tidak ada.
+
+Kegagalan ini adalah hasil fail-closed yang diharapkan ketika manifest belum memiliki vendor, HyperOS 4 base, dan donor yang dapat diverifikasi. Ini bukan bukti bahwa kompilasi ROM gagal, karena tahap kompilasi belum dijalankan.
+
+## 8. Pemeriksaan kanal terbaru dan keputusan target
+
+Pemeriksaan kanal publik Redmi Note 10 Pro | Updates pada 1 Januari 2027 menemukan daftar rilis Android 17 berbasis AOSP, termasuk DerpFest 17, VoltageOS 6.1, PixelOS 17, dan EvolutionX 17. Daftar port HyperOS yang terlihat tetap menunjukkan OS3.0.5.0 berbasis Android 15 serta port OS3.0.306.0 berbasis Android 16. Ini tidak memenuhi target HyperOS 4 Android 17.
+
+Video yang mengklaim HyperOS 4.0.0.9 CN untuk sweet masih tidak menyediakan tautan arsip unduhan nyata. Karena itu video tersebut tidak dapat dijadikan sumber build atau bahan flash.
+
+**Keputusan tetap:** target utama HyperOS 4 Android 17 tidak diubah. Tidak ada build yang diotorisasi sampai vendor, HyperOS base/donor, checksum, lisensi/izin, dan dependensi terverifikasi. Tidak ada ZIP atau artifact ROM yang dihasilkan oleh run #20.
