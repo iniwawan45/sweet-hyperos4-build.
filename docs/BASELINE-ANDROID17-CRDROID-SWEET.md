@@ -41,6 +41,13 @@ Device tree Android 17 merujuk ke repositori proprietary vendor melalui remote `
 
 Repositori proprietary tersebut tidak dapat diperlakukan sebagai sumber terverifikasi hanya dari referensi dependency. URL final, commit, lisensi/izin redistribusi, dan checksum hasil ekstraksi belum dikunci. Vendor lama `android_vendor_xiaomi_sweet` yang tampak di GitHub adalah repositori historis dengan branch `11.0`, jadi **jangan menganggapnya vendor Android 17**.
 
+## Verifikasi lisensi dan vendor
+
+- Kernel menyediakan file `COPYING` yang menyatakan GNU GPL versi 2.
+- Device tree dan common tree tidak memiliki file `LICENSE` pada root branch yang diperiksa. README memuat atribusi LineageOS/Paranoid Android, tetapi atribusi tersebut bukan pengganti pemeriksaan header lisensi setiap file.
+- Karena itu manifest mengunci commit kode terbuka dengan catatan lisensi yang konservatif, bukan mengklaim satu lisensi tunggal untuk seluruh tree.
+- File `crdroid.dependencies` menyebut vendor proprietary sweet dan SM6150-common pada remote `crdroid-gitlab`. URL GitLab final, commit, isi, checksum, hak redistribusi, dan kesesuaian terhadap firmware `TKFIDXM` belum diverifikasi. Vendor tidak boleh diambil dari repo vendor historis 2021.
+
 ## Keputusan teknis
 
 1. Catat crDroid 17.0 sebagai **baseline Android 17 yang benar-benar tersedia untuk sweet**.
