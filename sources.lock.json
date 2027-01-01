@@ -4,18 +4,10 @@
     "device": "sweet",
     "region": "ID",
     "firmware": "V14.0.2.0.TKFIDXM",
-    "android_target": 17,
-    "rom_target": "HyperOS 4"
+    "android_target": 16,
+    "rom_target": "HyperOS 3"
   },
   "sources": {
-    "hyperos4_base": {
-      "kind": "archive",
-      "url": "",
-      "version": "",
-      "sha256": "",
-      "license_or_permission": "",
-      "verified_by": ""
-    },
     "donor": {
       "kind": "archive",
       "url": "",
@@ -26,17 +18,17 @@
     },
     "device_tree": {
       "kind": "git",
-      "url": "https://github.com/crdroidandroid/android_device_xiaomi_sweet.git",
-      "ref": "17.0",
-      "commit": "dadfcf1ff3c3619b5a42cd51504dac0c5ae887f1",
-      "license": "Upstream file headers; no repository-wide LICENSE file found; review per-file notices"
+      "url": "",
+      "ref": "",
+      "commit": "",
+      "license": ""
     },
     "kernel": {
       "kind": "git",
-      "url": "https://github.com/crdroidandroid/android_kernel_xiaomi_sm6150.git",
-      "ref": "17.0",
-      "commit": "c7d92ebbea592adaf501dbaefa060f7d37aff9f7",
-      "license": "GPL-2.0 (kernel COPYING file; individual file exceptions may apply)"
+      "url": "",
+      "ref": "",
+      "commit": "",
+      "license": ""
     },
     "vendor": {
       "kind": "git",
@@ -47,19 +39,28 @@
     },
     "common": {
       "kind": "git",
-      "url": "https://github.com/crdroidandroid/android_device_xiaomi_sm6150-common.git",
-      "ref": "17.0",
-      "commit": "1e648e4646f830679459b3b4da783affedf014d8",
-      "license": "Upstream file headers; no repository-wide LICENSE file found; review per-file notices"
+      "url": "",
+      "ref": "",
+      "commit": "",
+      "license": ""
+    },
+    "hyperos3_port": {
+      "kind": "archive",
+      "url": "https://sourceforge.net/projects/interstellar-project/files/ROM/Sweet/HyperOS%203.0/Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip/download",
+      "version": "OS3.0.1.0.WNRIDXM / Android 16 / Sweet port",
+      "sha256": "",
+      "license_or_permission": "",
+      "verified_by": ""
     }
   },
   "notes": [
-    "Android 17 open-source baseline references are pinned to verified immutable upstream commits.",
-    "These crDroid/AOSP sources are a development baseline only, not a HyperOS 4 base or donor.",
-    "Device tree and common tree have no repository-wide LICENSE file in inspected branch roots; inspect per-file copyright/license headers before redistribution.",
-    "Vendor proprietary dependencies are referenced by upstream manifests on crdroid-gitlab and remain intentionally unlocked pending access, commit pinning, and redistribution permission review.",
-    "HyperOS 4 base and donor archive fields remain empty intentionally; no build or release is authorized.",
-    "Do not add proprietary blobs, keyboxes, tokens, or credentials to this repository.",
-    "Every archive SHA-256 must be independently verified against a trusted maintainer-published value."
+    "Project target changed by user to HyperOS 3 based on Android 16 for Redmi Note 10 Pro sweet, Indonesia.",
+    "Candidate archive is listed on SourceForge as Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip (4.5 GB, listed modified 2026-03-05). Listing and download landing page were checked; archive bytes and SHA-256 have NOT been independently downloaded or verified.",
+    "Candidate is a community port attributed to @mhddonip; not an official Xiaomi build.",
+    "Do not flash until archive SHA-256, contents, device target (sweet vs sweetin), firmware compatibility, recovery, vendor/kernel, installation instructions, and maintainer permission are audited.",
+    "Vendor, device-tree, kernel and donor fields remain blank until extracted from and verified against the candidate archive and lawful sources.",
+    "Play Integrity and Play Protect certification are not guaranteed. Never spoof device identity or force attestation results.",
+    "No build or release is authorized while any required source, checksum, permission, or compatibility field is missing.",
+    "Do not add proprietary blobs, keyboxes, tokens, or credentials to this repository."
   ]
 }
