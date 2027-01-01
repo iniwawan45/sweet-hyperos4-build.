@@ -8,6 +8,8 @@ on:
       - 'kernel/**'
       - 'vendor/**'
       - 'firmware/**'
+      - 'sources.lock.json'
+      - 'tools/**'
       - '.github/workflows/preflight.yml'
 
 permissions:
@@ -20,22 +22,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check required source directories
+      - name: Validate source manifest
         shell: bash
         run: |
           set -euo pipefail
-          missing=0
-          for path in device kernel vendor; do
+          python3 tools/check_source_manifest.py
+
+      - name: Report source tree state
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in device kernel vendor firmware; do
             if [[ -d "$path" ]] && find "$path" -type f -not -name '.gitkeep' -print -quit | grep -q .; then
-              echo "FOUND: $path has files"
+              echo "PRESENT: $path contains files; manual source audit is still required."
             else
-              echo "MISSING/EMPTY: $path"
-              missing=1
+              echo "HOLD: $path is not populated with source files."
             fi
           done
-          if [[ "$missing" -ne 0 ]]; then
-            echo 'Preflight failed: verified device/kernel/vendor sources are not present.'
-            echo 'This workflow does not compile a ROM.'
-            exit 1
-          fi
-          echo 'Directory presence check passed. Source compatibility still requires manual verification.'
+          echo "This workflow performs preflight checks only. It does not compile or flash a ROM."
