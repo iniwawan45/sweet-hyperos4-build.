@@ -227,3 +227,21 @@ https://telegra.ph/Credits-03-05-6
 ### Keputusan build
 
 Status tetap HOLD. Tidak boleh mengisi URL vendor atau donor dengan tebakan, menyalin vendor dari port lain tanpa izin/kompatibilitas, atau menganggap binary ZIP sebagai source. Jalur paling langsung untuk menghilangkan hambatan adalah memperoleh dari pembuat port atau pemberi kredit vendor: source/manifest yang tepat, commit/tag, lisensi/izin redistribusi, dan checksum artefak yang cocok dengan rilis Indonesia OS3.0.1.0.WNRIDXM. Sampai itu tersedia, tidak ada dasar teknis untuk menghasilkan build baru yang setara dan aman.
+
+
+## Verifikasi langsung halaman kredit dan kanal dukungan (1 Januari 2027)
+
+Halaman Credits yang dibuka dari tautan nomor 102 pada posting rilis Telegram OS3.0.1.0.WNRIDXM mengonfirmasi:
+- `@Yar_Zloy` — vendor.
+- `@TheRealModder` — skrip instalasi ZIP.
+- `@dulquersalmaan22` — Leica Camera 6.1.
+- `@AmbadeuZ` — banner.
+
+Ini mengonfirmasi atribusi vendor yang dipakai dalam bagian audit sebelumnya. Kanal dukungan yang ditautkan oleh posting rilis adalah `@InterstellarProjectDiscussion` (610 anggota saat halaman dibuka). Pengumuman rilis sendiri menyatakan pembuat port `@mhddonip`, base Garnet Indonesia, Android 16, dan kernel bawaan Strix 4.14.356.
+
+Sumber:
+- Pengumuman rilis dan tautan terkait: https://t.me/s/RedmiNote10ProChannel/2562
+- Halaman Credits: https://telegra.ph/Credits-03-05-6
+- Kanal dukungan: https://t.me/InterstellarProjectDiscussion
+
+Pencarian sumber publik belum menghasilkan repositori vendor atau manifest yang dapat dipastikan milik `@Yar_Zloy` untuk rilis ini. Kanal dukungan merupakan jalur kontak yang ditemukan, bukan bukti bahwa source sudah diperoleh. Status build tetap HOLD sampai sumber, commit, lisensi/izin, dan checksum artefak yang tepat tersedia.
