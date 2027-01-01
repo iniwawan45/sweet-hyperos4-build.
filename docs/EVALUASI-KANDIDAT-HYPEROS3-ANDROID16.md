@@ -63,3 +63,23 @@ Belum ada kandidat yang lolos gerbang instalasi:
 5. Belum ada hasil boot-test independen yang dapat diverifikasi pada perangkat pengguna.
 
 **Rekomendasi audit:** pertahankan Kandidat A sebagai kandidat utama karena regional ID, dan Kandidat B sebagai pembanding teknis saja. Jangan flash keduanya sebelum seluruh pemeriksaan selesai. Tidak ada ROM hasil build dari repositori ini.
+
+
+## Pemeriksaan tambahan — kandidat kernel Strix
+
+Repositori publik yang ditemukan dari referensi workflow kernel:
+- Repository: https://github.com/Rattenfangers1/strix_sweet_sm6150
+- Branch default yang terindeks: `A16-HOS/OOS`.
+- Workflow yang dapat dibaca: `.github/workflows/MIUI14.yml`.
+- Workflow tersebut menyiapkan toolchain Clang/GCC, menjalankan `make O=out vendor/sweet_defconfig`, lalu mengunggah artefak kernel/AnyKernel3. Ini adalah workflow build kernel, bukan workflow build ROM.
+- Commit terbaru yang dikembalikan pencarian commit repositori: `335f103f154490db45fd571569a6e981c5e2eca6`, bertanggal 2025-07-27. Ini berarti nama cabang A16-HOS/OOS saja tidak cukup untuk membuktikan bahwa kernel tersebut telah divalidasi untuk port HyperOS 3 Android 16 yang sedang dievaluasi.
+- Lisensi kernel, konfigurasi final, kecocokan dengan vendor/boot image kandidat A, dan hasil boot-test pada M2101K6G belum diverifikasi.
+
+Keputusan:
+- Catat repositori ini sebagai **lead sumber kernel untuk audit**, bukan sebagai sumber yang sudah disetujui.
+- Jangan isi `sources.lock.json` dengan kernel ini sebagai dependency final dan jangan mengganti kernel bawaan port sebelum maintainer mengonfirmasi commit yang dipakai dan kecocokannya.
+- Workflow kernel tidak menghasilkan ROM dan tidak menyelesaikan kekurangan donor/vendor/device-tree maupun verifikasi ZIP.
+
+## Status setelah pemeriksaan tambahan
+
+Gerbang build tetap HOLD. Tidak ada ZIP hasil build, tidak ada artefak ROM, dan belum ada dasar aman untuk instruksi flash. Langkah yang masih wajib: memperoleh dan memeriksa arsip port, menghitung SHA-256 dari berkas yang benar-benar diunduh, mengonfirmasi instruksi instalasi khusus rilis, serta mengunci source/commit dan lisensi yang benar-benar dipakai.
