@@ -245,3 +245,30 @@ Sumber:
 - Kanal dukungan: https://t.me/InterstellarProjectDiscussion
 
 Pencarian sumber publik belum menghasilkan repositori vendor atau manifest yang dapat dipastikan milik `@Yar_Zloy` untuk rilis ini. Kanal dukungan merupakan jalur kontak yang ditemukan, bukan bukti bahwa source sudah diperoleh. Status build tetap HOLD sampai sumber, commit, lisensi/izin, dan checksum artefak yang tepat tersedia.
+
+
+## Upaya pengambilan source langsung (1 Januari 2027)
+
+### Yang dapat diambil secara publik
+
+1. Rilis port Indonesia tersedia sebagai binary ZIP di SourceForge:
+   `Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip` (4.5 GB).
+   Halaman unduh menyebut pemeriksaan malware SourceForge, tetapi tidak memaparkan checksum SHA-256 atau source tree. Pemeriksaan malware bukan verifikasi integritas kriptografis atau bukti boot berhasil.
+2. Tautan Google Drive mirror dari posting Telegram dapat dibuka sebagai URL, tetapi tidak dapat diperiksa isinya melalui browser riset ini.
+3. Halaman instruksi instalasi yang ditautkan rilis berumur 24 Mei 2025. Isinya meminta OrangeFox 11.1_7 dan operasi wipe/format; tanggalnya mendahului port Android 16 2026 sehingga tidak diperlakukan sebagai panduan instalasi tervalidasi untuk rilis ini.
+4. Halaman Credits mengonfirmasi `@Yar_Zloy` sebagai penyedia vendor dan `@TheRealModder` sebagai pembuat skrip instalasi ZIP.
+5. Kanal dukungan publik yang ditautkan adalah `@InterstellarProjectDiscussion`.
+
+### Pemeriksaan akun GitHub TheReal-Modder
+
+Akun GitHub `TheReal-Modder` mempunyai repositori halaman profil/situs. README dan halaman HTML yang diperiksa hanya berisi deskripsi mod game PUBG/Unreal Engine dan tautan Telegram generik; tidak ada source Android, vendor Sweet, atau skrip installer ROM yang dapat diidentifikasi. Repositori tersebut bukan sumber yang cocok untuk proyek ini.
+
+### Batas pengambilan saat ini
+
+- Belum ada tautan repositori vendor dari `@Yar_Zloy` yang ditemukan pada pencarian publik GitHub.
+- Belum ada source installer dari `@TheRealModder` yang ditemukan.
+- Belum ada checksum resmi/terverifikasi untuk ZIP port.
+- Binary ROM 4.5 GB belum diunduh atau diekstrak dalam lingkungan build ini; karena itu tidak ada klaim pemeriksaan isi, signature, payload, atau checksum.
+- Tidak ada akses untuk mengirim pesan atas nama pengguna ke Telegram atau meminta file privat dari kontributor.
+
+**Kesimpulan:** sumber publik yang tersedia telah ditelusuri sampai tautan rilis, credits, panduan, kanal dukungan, dan repositori GitHub yang terkait nama pembuat skrip. Belum ada bahan source yang sah dan cocok untuk membangun ulang ROM. Status tetap HOLD; jangan mengisi source manifest dengan URL tebakan atau mengeksekusi skrip ZIP yang belum diperiksa.
