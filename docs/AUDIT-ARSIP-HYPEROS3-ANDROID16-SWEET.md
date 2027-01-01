@@ -70,3 +70,15 @@ Dokumen tersebut mendahului port Android 16 tanggal Maret 2026. Karena itu, inst
 **HOLD — arsip tersedia pada listing, tetapi belum lolos verifikasi isi, checksum, instruksi instalasi spesifik rilis, dan kompatibilitas.**
 
 Jangan flash atau format data sekarang. Simpan backup penuh dan tunggu pemeriksaan ZIP serta konfirmasi instruksi khusus rilis ini.
+
+
+## Pemeriksaan tambahan — arti basis Garnet
+
+Sumber Telegram rilis menyebut basis HyperOS 3 Garnet Indonesia, sedangkan nama paket menyebut Sweet-Sweet sebagai target port. Karena Garnet adalah perangkat donor yang berbeda dari Sweet, firmware/modem/vendor/boot image resmi Garnet tidak boleh diperlakukan sebagai firmware untuk M2101K6G. Kode versi WNRIDXM sendiri tidak membuktikan kompatibilitas firmware dengan Sweet.
+
+Listing firmware resmi Garnet untuk OS3.0.1.0.WNRIDXM mengidentifikasi perangkat sebagai Redmi Note 13 Pro 5G/POCO X6 5G dengan codename `garnet`, bukan `sweet`. Itu hanya menguatkan identitas basis donor; bukan paket yang boleh dipasang pada Redmi Note 10 Pro.
+
+Implikasi audit:
+- Jangan flash firmware/fastboot ROM Garnet ke Sweet.
+- Port Sweet harus membawa atau meminta firmware/vendor yang memang sesuai Sweet, dengan versi minimum yang dinyatakan maintainer.
+- Sebelum instalasi harus diperiksa isi ZIP port, metadata device/assert, updater-script atau payload metadata, partisi, serta prasyarat firmware/recovery khusus Sweet.
