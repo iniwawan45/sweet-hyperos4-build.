@@ -83,3 +83,35 @@ Keputusan:
 ## Status setelah pemeriksaan tambahan
 
 Gerbang build tetap HOLD. Tidak ada ZIP hasil build, tidak ada artefak ROM, dan belum ada dasar aman untuk instruksi flash. Langkah yang masih wajib: memperoleh dan memeriksa arsip port, menghitung SHA-256 dari berkas yang benar-benar diunduh, mengonfirmasi instruksi instalasi khusus rilis, serta mengunci source/commit dan lisensi yang benar-benar dipakai.
+
+
+## Pemeriksaan lanjutan — recovery dan port pembanding
+
+### Recovery OrangeFox yang lebih baru
+
+Kanal perangkat memuat dua rilis recovery tidak resmi:
+- OrangeFox R11.3_1, 8 Maret 2026: pengembang mengklaim dukungan dekripsi Android 12–16 (FBEv2) dan EROFS serta optimasi HyperOS/MIUI/AOSP.
+- OrangeFox R11.3_2, 9 Maret 2026: disebut sebagai V2 yang lebih stabil; changelog menyebut kernel Linux 4.14.356 dan peningkatan EROFS/dekripsi.
+- Post kanal: https://t.me/s/RedmiNote10ProChannel?before=2665
+
+Ini adalah klaim rilis recovery komunitas, bukan verifikasi independen. Kedua post menandai Sweet dan Sweetin; jangan flash ke perangkat pengguna sebelum image, codename, checksum, dan dukungan maintainer untuk M2101K6G/sweet dipastikan.
+
+### Instruksi instalasi kandidat Indonesia
+
+Link instalasi yang dipasang pada post HyperOS ID mengarah ke:
+https://telegra.ph/langkah-instalasiinstallation-steps-05-24
+
+Halaman tersebut bertanggal **24 Mei 2025**, sedangkan port HyperOS 3 ID baru diumumkan 5 Maret 2026. Isinya menyebut OrangeFox 11.1_7, wipe data/cache/dalvik/metadata, firmware, flash ROM, reboot recovery, dan format data. Karena panduan lebih lama sekitar sepuluh bulan dari rilis port, instruksi tersebut **tidak boleh dipakai sebagai prosedur final** tanpa konfirmasi maintainer untuk ZIP OS3.0.1.0.WNRIDXM. Hindari melakukan wipe/flash berdasarkan panduan lama ini.
+
+### Kandidat HyperOS 3 pembanding tambahan
+
+Kanal juga mencantumkan:
+- HyperOS 3.0.3.0 EEA, Android 16, dirilis 22 Maret 2026. Catatan: NFC tidak berfungsi; Strix kernel dan Apex vendor disebut bawaan. Ini bukan varian Indonesia. Post: https://t.me/s/RedmiNote10ProChannel?q=%23Port
+- CraftyOS/XiaomiEU OS3.0.306.0.WNRCNXM, Android 16, dirilis 22 Agustus 2026. Catatan bug: AOD kustom hanya pada lock screen, lag scrolling pada sebagian aplikasi, Bluetooth extension crash. Changelog: https://telegra.ph/OS303060-EU-Changelog-08-22
+- Port HyperOS Global OS3.0.5.0 Android 15, diperbarui 1 September 2026, diklaim hybrid dan bisa dipasang via recovery/fastboot; post menyuruh memakai OrangeFox resmi terbaru dan membaca panduan flash khusus. Karena Android 15 dan bukan IDXM, ini pembanding saja, bukan pengganti otomatis untuk target Android 16/Indonesia.
+
+### Keputusan diperbarui
+
+Kandidat Indonesia OS3.0.1.0.WNRIDXM tetap paling sesuai secara label regional untuk target pengguna, tetapi prosedur instalasinya belum terverifikasi untuk rilis tersebut. Recovery R11.3_2 adalah lead pemeriksaan, bukan rekomendasi instalasi final. Kandidat EEA/China/Global tetap pembanding, bukan pilihan otomatis.
+
+Gerbang build tetap HOLD: ZIP belum diperiksa byte-per-byte, checksum belum cocok, dan belum ada konfirmasi maintainer atas recovery/firmware/instalasi spesifik perangkat. Belum ada ROM hasil build atau artefak yang dapat diberikan.
