@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "target": {
+    "device": "sweet",
+    "region": "ID",
+    "firmware": "V14.0.2.0.TKFIDXM",
+    "android_target": 17,
+    "rom_target": "HyperOS 4"
+  },
+  "sources": {
+    "hyperos4_base": {
+      "kind": "archive",
+      "url": "",
+      "version": "",
+      "sha256": "",
+      "license_or_permission": "",
+      "verified_by": ""
+    },
+    "donor": {
+      "kind": "archive",
+      "url": "",
+      "version": "",
+      "sha256": "",
+      "license_or_permission": "",
+      "verified_by": ""
+    },
+    "device_tree": {
+      "kind": "git",
+      "url": "",
+      "ref": "",
+      "commit": "",
+      "license": ""
+    },
+    "kernel": {
+      "kind": "git",
+      "url": "",
+      "ref": "",
+      "commit": "",
+      "license": ""
+    },
+    "vendor": {
+      "kind": "git",
+      "url": "",
+      "ref": "",
+      "commit": "",
+      "license": ""
+    },
+    "common": {
+      "kind": "git",
+      "url": "",
+      "ref": "",
+      "commit": "",
+      "license": ""
+    }
+  },
+  "notes": [
+    "Template only. Empty values are intentional and keep the project on HOLD.",
+    "Do not add proprietary blobs, keyboxes, tokens, or credentials to this repository.",
+    "Every archive SHA-256 must be independently verified against a trusted maintainer-published value."
+  ]
+}
