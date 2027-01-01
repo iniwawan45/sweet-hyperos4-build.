@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 MANIFEST = Path("sources.lock.json")
 REQUIRED = {
-    "hyperos4_base": ("url", "version", "sha256", "license_or_permission", "verified_by"),
+    "hyperos3_port": ("url", "version", "sha256", "license_or_permission", "verified_by"),
     "donor": ("url", "version", "sha256", "license_or_permission", "verified_by"),
     "device_tree": ("url", "ref", "commit", "license"),
     "kernel": ("url", "ref", "commit", "license"),
@@ -19,7 +19,7 @@ SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
 COMMIT = re.compile(r"^[0-9a-fA-F]{40}$")
 EXPECTED_TARGET = {
     "device": "sweet", "region": "ID", "firmware": "V14.0.2.0.TKFIDXM",
-    "android_target": 17, "rom_target": "HyperOS 4",
+    "android_target": 16, "rom_target": "HyperOS 3",
 }
 
 
@@ -71,7 +71,7 @@ def main():
         if isinstance(url, str) and url.strip() and not is_https_url(url):
             errors.append(f"sources.{name}.url must be an HTTPS URL")
 
-        if name in ("hyperos4_base", "donor"):
+        if name in ("hyperos3_port", "donor"):
             digest = entry.get("sha256")
             if isinstance(digest, str) and digest.strip() and not SHA256.fullmatch(digest):
                 errors.append(f"sources.{name}.sha256 must be 64 hexadecimal characters")
