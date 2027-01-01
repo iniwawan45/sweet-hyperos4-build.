@@ -31,6 +31,14 @@ jobs:
           python3 -m py_compile tools/check_source_manifest.py
           python3 -m json.tool sources.lock.json >/dev/null
           echo "PASS: validator syntax and source manifest JSON are valid."
+          python3 -m py_compile tools/verify_git_sources.py
+
+      - name: Verify pinned upstream Git refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_git_sources.py
+
 
       - name: Validate source manifest
         shell: bash
