@@ -109,3 +109,25 @@ Pemeriksaan kanal publik Redmi Note 10 Pro | Updates pada 1 Januari 2027 menemuk
 Video yang mengklaim HyperOS 4.0.0.9 CN untuk sweet masih tidak menyediakan tautan arsip unduhan nyata. Karena itu video tersebut tidak dapat dijadikan sumber build atau bahan flash.
 
 **Keputusan tetap:** target utama HyperOS 4 Android 17 tidak diubah. Tidak ada build yang diotorisasi sampai vendor, HyperOS base/donor, checksum, lisensi/izin, dan dependensi terverifikasi. Tidak ada ZIP atau artifact ROM yang dihasilkan oleh run #20.
+
+
+## 9. Verifikasi GitHub Actions #21 dan audit ulang kandidat vendor — 1 Januari 2027
+
+Run preflight #21:
+- Run ID: `53068176713`
+- Commit: `b50620742b9c7a0388b97f7986e227b37cfb2b45`
+- URL: https://github.com/iniwawan45/sweet-hyperos4-build./actions/runs/53068176713
+- Checkout: berhasil.
+- Validasi sintaks dan JSON: berhasil.
+- Verifikasi tiga pinned upstream Git refs: berhasil.
+- Validasi source manifest: gagal/HOLD.
+- Langkah pelaporan source tree: dilewati.
+- Artifact pada run #21: tidak ada (0).
+
+Audit ulang kandidat `cortenaos-devices/vendor_xiaomi_sweet`:
+- README menyebut path `vendor/xiaomi/sweet` dan menyatakan fork dari `TheMuppets/proprietary_vendor_xiaomi_sweet`, branch `lineage-24.0`.
+- Ini membuktikan asal yang dinyatakan repositori, bukan kompatibilitas Android 17, bukan asal blob dari firmware Indonesia `V14.0.2.0.TKFIDXM`, dan bukan izin redistribusi.
+- `crdroidandroid/android_device_xiaomi_sweet` branch `17.0` mencantumkan vendor sweet dan vendor Dolby pada remote `crdroid-gitlab`. Referensi dependensi tersebut belum sama dengan vendor source yang berhasil diunduh, dipin commit-nya, dan diaudit izinnya.
+- Karena itu vendor kandidat tetap **DITOLAK UNTUK BUILD SAAT INI**; jangan isi `sources.vendor` dengan tebakan atau branch yang tidak cocok.
+
+Status keseluruhan tidak berubah: belum ada basis HyperOS 4 Android 17 dan donor yang dapat diverifikasi, belum ada vendor Android 17 yang lolos audit, belum ada build yang dijalankan, dan belum ada ZIP ROM. Preflight yang gagal adalah pengaman manifest, bukan hasil kompilasi.
