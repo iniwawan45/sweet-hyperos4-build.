@@ -10,6 +10,8 @@ on:
       - 'firmware/**'
       - 'sources.lock.json'
       - 'tools/**'
+      - 'docs/**'
+      - 'README.md'
       - '.github/workflows/preflight.yml'
 
 permissions:
