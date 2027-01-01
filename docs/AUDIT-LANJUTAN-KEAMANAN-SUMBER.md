@@ -99,3 +99,25 @@ Indeks ROM publik menampilkan build Android 17 untuk `sweetin` (PixelOS) dengan 
 
 ## Kesimpulan akhir
 **Belum ada ROM HyperOS 4 yang dapat dinyatakan siap untuk Redmi Note 10 Pro Indonesia milik pengguna.** Audit sumber menemukan skrip kandidat dengan perubahan keamanan berisiko. Jangan unduh base dari mirror tak dikenal, jangan jalankan downloader lama, dan jangan flash ZIP dari kandidat ini. Lanjutkan hanya setelah maintainer memberikan base asli, checksum SHA-256, instruksi yang cocok untuk `sweet` Indonesia, serta bukti sumber dan patch yang dapat diaudit.
+
+## Pemeriksaan sumber tambahan — 1 Januari 2027
+
+### Donor Xiaomi 17
+- Paket `OS4.0.4.0.XPCCNXM` tercatat sebagai HyperOS 4 Android 17 untuk Xiaomi 17 dengan codename `pudding`, wilayah China (CNXM), bukan Redmi Note 10 Pro.
+- Indeks firmware yang diperiksa menyebut paket fastboot sekitar 11 GB dan MD5 `3cef583e466f25b2379238d012b7bff1`; MD5 bukan SHA-256 dan tidak cukup sebagai satu-satunya validasi integritas.
+- Kandidat builder `RXSH06/RN10PRO` memuat URL donor di `HyperOS/scripts/download_donor_parallel.py`, tetapi downloader menandai file verified hanya dari ukuran. Karena validasi segmen dan SHA-256 tepercaya tidak dilakukan, URL itu hanya petunjuk asal paket, bukan sumber yang disahkan untuk build.
+- Rujukan paket: https://xmfirmwareupdater.com/hyperos/pudding/stable/OS4.0.4.0.XPCCNXM/ dan https://rom.123wen.cn/en/firmware/xiaomi-17-pudding/cn/os4.0.4.0.xpccnxm/
+
+### Base Sweet HyperOS 4
+- Video yang mempromosikan port `4.0.0.9 CN` menyebut @maxmax59 dan file bernama `HOS4.0.0.9_CN_Sweet_A17-vFINAL.zip`.
+- Deskripsi video tidak memberikan URL unduhan ROM atau kanal dukungan yang dapat diverifikasi; kolom unduhan masih berupa placeholder.
+- README kandidat GitHub juga hanya menyebut nama file dan maintainer, tanpa URL unduhan atau SHA-256.
+- Karena itu base Sweet belum berhasil diperoleh atau diverifikasi. Jangan membuat URL unduhan berdasarkan tebakan.
+
+### Pemeriksaan kandidat GitHub
+- Repositori https://github.com/RXSH06/RN10PRO memang ada dan commit `3db6656ba1d3e498891b7e16285ebadf47d61ce1` berisi skrip builder/patch, bukan paket ROM siap flash.
+- README-nya meminta base Sweet, donor Xiaomi 17, patch tambahan, file konteks SELinux, binary HAL, tools EROFS/lpmake/AVB, dan signing material lokal.
+- Skrip flash yang disertakan menulis beberapa partisi dan mematikan AVB/verity. Downloader donor tidak memverifikasi SHA-256. Repositori ini bukan sumber ZIP yang telah terbukti aman untuk perangkat pengguna.
+
+### Kesimpulan setelah pemeriksaan tambahan
+**Status tetap HOLD.** Donor Xiaomi 17 teridentifikasi sebagai paket untuk perangkat lain dan hanya kandidat bahan port. Base HyperOS 4 Sweet yang menjadi prasyarat inti belum memiliki URL unduhan dan SHA-256 yang dapat diverifikasi. Tidak ada file ROM yang layak diberikan untuk dipasang. Sumber yang tersedia telah dicatat; tidak ada paket yang diunduh atau di-flash.
