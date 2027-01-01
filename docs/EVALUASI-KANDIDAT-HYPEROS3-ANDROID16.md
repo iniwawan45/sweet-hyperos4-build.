@@ -199,3 +199,31 @@ https://sourceforge.net/projects/interstellar-project/files/Kernel/MIUI-OOS/STRI
 2. Kernel Strix ZIP yang ditemukan hanya artefak binary; jangan mengganti kernel bawaan port atau memasukkannya sebagai source dependency.
 3. Panduan instalasi port yang tertaut masih bertanggal 24 Mei 2025 dan menyebut OrangeFox R11.1_7. Panduan tersebut tidak cukup untuk memvalidasi prosedur instalasi rilis Android 16 tahun 2026.
 4. Belum ada source tree lengkap, checksum arsip port, atau izin/sumber donor terverifikasi yang cukup untuk menjalankan build ROM yang dapat dipertanggungjawabkan.
+
+
+## Koreksi atribusi vendor dan jalur sumber port Indonesia (audit 1 Januari 2027)
+
+### Kredit vendor yang benar
+
+Halaman Credits yang ditautkan langsung dari pengumuman port Indonesia OS3.0.1.0.WNRIDXM menyebut:
+- `@Yar_Zloy`: vendor
+- `@TheRealModder`: skrip instalasi ZIP
+- `@dulquersalmaan22`: Leica Camera 6.1
+- `@AmbadeuZ`: banner
+
+Dengan demikian, atribusi sebelumnya yang menghubungkan vendor port Indonesia dengan `@llxcd_EGy` tidak didukung oleh halaman kredit rilis Indonesia. `@llxcd_EGy` disebut sebagai vendor untuk beberapa port lain (CraftyOS/XiaomiEU/China) pada kanal yang sama; itu tidak membuktikan bahwa vendor tersebut dipakai oleh port Indonesia ini.
+
+Sumber kredit rilis:
+https://telegra.ph/Credits-03-05-6
+
+### Jalur kontak dan source discovery
+
+- Pengumuman ROM Indonesia mengarahkan dukungan ke grup Interstellar Project Discussion: https://t.me/InterstellarProjectDiscussion
+- Pemilik/maintainer SourceForge yang tercantum adalah `muhammaddoni007`; pengumuman menyebut pembuat port `@mhddonip`.
+- Pencarian repositori dan kode GitHub untuk `Yar_Zloy`, `mhddonip`, dan `llxcd_EGy` tidak menemukan source tree publik yang dapat dibuktikan sebagai vendor port Indonesia.
+- Repositori vendor publik seperti `TheMuppets/proprietary_vendor_xiaomi_sweet` berada pada jalur LineageOS/AOSP. Itu bukan bukti vendor Garnet/HyperOS yang digunakan dalam port Indonesia, sehingga tidak dimasukkan ke manifest build HyperOS.
+- Device tree dan vendor AOSP `sweet` yang tersedia tetap hanya referensi perangkat; bukan source tree HyperOS port.
+
+### Keputusan build
+
+Status tetap HOLD. Tidak boleh mengisi URL vendor atau donor dengan tebakan, menyalin vendor dari port lain tanpa izin/kompatibilitas, atau menganggap binary ZIP sebagai source. Jalur paling langsung untuk menghilangkan hambatan adalah memperoleh dari pembuat port atau pemberi kredit vendor: source/manifest yang tepat, commit/tag, lisensi/izin redistribusi, dan checksum artefak yang cocok dengan rilis Indonesia OS3.0.1.0.WNRIDXM. Sampai itu tersedia, tidak ada dasar teknis untuk menghasilkan build baru yang setara dan aman.
