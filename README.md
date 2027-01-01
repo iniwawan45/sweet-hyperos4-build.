@@ -1,54 +1,59 @@
-# Proyek HyperOS 4 untuk Redmi Note 10 Pro (sweet)
+# Proyek HyperOS 3 Android 16 untuk Redmi Note 10 Pro (sweet)
 
-**Status: persiapan — belum ada ROM yang dibangun.**
+**Status: HOLD / persiapan. Belum ada ROM yang dibangun oleh repositori ini.**
 
 ## Target perangkat
 - Perangkat: Xiaomi Redmi Note 10 Pro
-- Codename: `sweet`
-- Varian: Indonesia
+- Codename: `sweet` (bukan `sweetin`)
+- Model yang dilaporkan: `M2101K6G`
+- Wilayah: Indonesia
 - RAM/penyimpanan: 8 GB / 128 GB
-- Basis saat ini: MIUI 14, Android 13
-- Versi firmware yang dilaporkan: `V14.0.2.0.TKFIDXM`
-- Bootloader: unlocked
-- Bahasa dokumentasi: Indonesia
+- Firmware saat ini yang dilaporkan: `V14.0.2.0.TKFIDXM` (MIUI 14 / Android 13)
+- Target: HyperOS 3 berbasis Android 16
 
-## Tujuan
-Meneliti kelayakan ROM berbasis HyperOS 4 untuk `sweet`, dengan fokus stabilitas, performa, Bahasa Indonesia, Google Play services, dan pengujian kompatibilitas.
+## Kandidat port yang sedang diaudit
 
-## Batasan penting
-HyperOS 4 untuk perangkat ini belum dinyatakan tersedia atau kompatibel. Build tidak boleh dimulai dengan device tree, kernel, vendor blobs, firmware, atau base ROM yang belum diverifikasi. Nama folder atau workflow saja tidak menghasilkan ROM.
+Sebuah paket komunitas tercantum di SourceForge dengan nama:
 
-## Tahapan
-1. Verifikasi sumber device tree, kernel, vendor blobs, firmware, dan base ROM.
-2. Cocokkan versi Android, partisi, kernel, vendor interface, dan firmware.
-3. Siapkan konfigurasi build dan workflow cloud setelah sumber lengkap.
-4. Kompilasi, lalu periksa hasil build dan log.
-5. Uji boot, jaringan, kamera, audio, sensor, enkripsi, dan stabilitas sebelum rilis.
+`Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip`
 
-Lihat `docs/RENCANA-PROYEK.md`, `docs/INVENTARIS-SUMBER.md`, dan `docs/PANDUAN-PENGUJIAN.md`.
+- Halaman: https://sourceforge.net/projects/interstellar-project/files/ROM/Sweet/HyperOS%203.0/
+- Ukuran listing: sekitar 4,5 GB
+- Tanggal modifikasi listing: 2026-03-05
+- Atribusi rilis: @mhddonip / Interstellar Project
+- Basis donor yang disebut maintainer: HyperOS 3 Garnet Indonesia
 
-Daftar masukan wajib dari maintainer dan syarat untuk membuka status HOLD: [`docs/INPUT-WAJIB-DARI-MAINTAINER.md`](docs/INPUT-WAJIB-DARI-MAINTAINER.md).
+**Paket kandidat tersebut bukan hasil build repositori ini.** Nama Garnet mengacu pada basis donor; firmware Garnet tidak boleh dipasang pada perangkat Sweet.
 
-Manifest sumber yang harus diisi dan dipin ke commit/checksum: [`sources.lock.json`](sources.lock.json). Pemeriksa otomatis: [`tools/check_source_manifest.py`](tools/check_source_manifest.py). Workflow preflight hanya memeriksa kelengkapan awal; bukan kompilasi ROM.
+## Status verifikasi
 
-## Persiapan build HyperOS 4
+- [x] Target proyek diubah menjadi HyperOS 3 Android 16 untuk `sweet`.
+- [x] Listing paket kandidat dan catatan maintainer didokumentasikan.
+- [ ] ZIP lengkap diunduh dan SHA-256 dihitung.
+- [ ] Isi ZIP, assert perangkat, skrip updater/payload, partisi, firmware dan recovery diperiksa.
+- [ ] Kecocokan model `M2101K6G` dan firmware Sweet dikonfirmasi.
+- [ ] Sumber device tree, kernel, vendor dan dependensi dipin ke commit yang dapat diaudit.
+- [ ] Izin/lisensi redistribusi sumber dan blob diklarifikasi.
+- [ ] Build, boot test dan pengujian perangkat nyata dilakukan.
 
-Daftar masukan, sumber kandidat, pemeriksaan teknis, dan gerbang keselamatan: [`docs/PERSIAPAN-BUILD-HYPEROS4.md`](docs/PERSIAPAN-BUILD-HYPEROS4.md).
+Rincian: [Audit arsip HyperOS 3 Android 16 Sweet](docs/AUDIT-ARSIP-HYPEROS3-ANDROID16-SWEET.md).
 
-## Baseline sumber Android 17 untuk perangkat
+## Kebijakan keselamatan
 
-Device tree sweet, common tree SM6150, dan kernel resmi crDroid Android 17 beserta commit yang diperiksa: [`docs/ANDROID17-SOURCE-BASELINE.md`](docs/ANDROID17-SOURCE-BASELINE.md). Ini baseline AOSP/crDroid untuk referensi perangkat, bukan base HyperOS 4.
+Jangan flash paket, firmware donor Garnet, atau recovery yang belum dikonfirmasi untuk rilis ini. Panduan instalasi lama yang tertaut di kanal bertanggal sebelum rilis Android 16 sehingga tidak dianggap sebagai instruksi rilis yang tervalidasi. Buat cadangan data sebelum tindakan apa pun.
 
-## Audit sumber porting Android 17
+Play Integrity, CTS, dan Play Protect tidak dijamin. Klaim changelog maintainer bukan pengujian independen. Jangan memasukkan keybox, token, kredensial, atau data rahasia ke repositori.
 
-Temuan repositori kandidat device tree, kernel, vendor, dan penghalang porting terbaru: [`docs/STATUS-PORTING-HYPEROS4-ANDROID17.md`](docs/STATUS-PORTING-HYPEROS4-ANDROID17.md).
+## Pemeriksaan otomatis
 
-## Audit lanjutan keamanan sumber
+Workflow saat ini adalah **source preflight**, bukan workflow kompilasi ROM. Run terakhir yang diperiksa:
+- Run: #34
+- Status: completed
+- Hasil: failure
+- ID: `53069138317`
 
-Hasil pemeriksaan skrip port, pengunduh donor, dan installer: [`docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md`](docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md). Status terbaru sumber publik: [`docs/STATUS-SUMBER-TERBARU.md`](docs/STATUS-SUMBER-TERBARU.md). Alternatif Android 17 yang memiliki paket dan checksum resmi (bukan HyperOS): [`docs/ALTERNATIF-ANDROID17-CRDROID.md`](docs/ALTERNATIF-ANDROID17-CRDROID.md). Status tetap HOLD; jangan build atau flash sebelum sumber dan risiko diperbaiki. Audit kode kandidat tambahan: [`docs/AUDIT-KEAMANAN-SKRIP-PORT-KANDIDAT.md`](docs/AUDIT-KEAMANAN-SKRIP-PORT-KANDIDAT.md).
+Lihat tab Actions dan log run untuk detail. Kegagalan preflight tidak boleh ditafsirkan sebagai kegagalan build karena kompilasi belum dijalankan.
 
-## Baseline Android 17 untuk sweet
+## Keputusan saat ini
 
-Hasil pemeriksaan menemukan rilis crDroid 17.0 untuk Redmi Note 10 Pro (`sweet`) dan referensi device tree/common/kernel Android 17. Ini baseline AOSP pihak ketiga, **bukan HyperOS 4**. Rincian commit, batas kompatibilitas, dan dependensi proprietary: [docs/BASELINE-ANDROID17-CRDROID-SWEET.md](docs/BASELINE-ANDROID17-CRDROID-SWEET.md).
-
-Audit vendor kandidat, klaim port HyperOS 4 yang belum memiliki tautan unduhan terverifikasi, dan masalah Play Integrity: [docs/AUDIT-LANJUTAN-VENDOR-HYPEROS4-PLAY-INTEGRITY.md](docs/AUDIT-LANJUTAN-VENDOR-HYPEROS4-PLAY-INTEGRITY.md).
+**HOLD — belum aman untuk build/release/flash.** Proyek hanya boleh bergerak ke tahap build setelah arsip, sumber perangkat, izin, dan kompatibilitas diverifikasi.
