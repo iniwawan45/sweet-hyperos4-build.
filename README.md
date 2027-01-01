@@ -36,7 +36,7 @@ Sebuah paket komunitas tercantum di SourceForge dengan nama:
 - [ ] Izin/lisensi redistribusi sumber dan blob diklarifikasi.
 - [ ] Build, boot test dan pengujian perangkat nyata dilakukan.
 
-Rincian: [Audit arsip HyperOS 3 Android 16 Sweet](docs/AUDIT-ARSIP-HYPEROS3-ANDROID16-SWEET.md).
+Rincian: [Audit arsip HyperOS 3 Android 16 Sweet](docs/AUDIT-ARSIP-HYPEROS3-ANDROID16-SWEET.md). Evaluasi kandidat port Indonesia dan pembanding China yang lebih baru: [docs/EVALUASI-KANDIDAT-HYPEROS3-ANDROID16.md](docs/EVALUASI-KANDIDAT-HYPEROS3-ANDROID16.md).
 
 ## Kebijakan keselamatan
 
