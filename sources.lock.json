@@ -47,7 +47,7 @@
     "hyperos3_port": {
       "kind": "archive",
       "url": "https://sourceforge.net/projects/interstellar-project/files/ROM/Sweet/HyperOS%203.0/Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip/download",
-      "version": "OS3.0.1.0.WNRIDXM / Android 16 / Sweet port",
+      "version": "OS3.0.1.0.WNRIDXM / Android 16 / Sweet port (listed 2026-03-05; 4.5 GB)",
       "sha256": "",
       "license_or_permission": "",
       "verified_by": ""
@@ -61,6 +61,11 @@
     "Vendor, device-tree, kernel and donor fields remain blank until extracted from and verified against the candidate archive and lawful sources.",
     "Play Integrity and Play Protect certification are not guaranteed. Never spoof device identity or force attestation results.",
     "No build or release is authorized while any required source, checksum, permission, or compatibility field is missing.",
-    "Do not add proprietary blobs, keyboxes, tokens, or credentials to this repository."
+    "Do not add proprietary blobs, keyboxes, tokens, or credentials to this repository.",
+    "SourceForge folder and download landing page were rechecked on 2027-01-01. Landing page names the archive and reports malware scan passed; this is not a cryptographic integrity check.",
+    "Maintainer changelog lists base HyperOS 3.0 Garnet Indonesia, Leica Camera 6.1, CTS active by default, AOD and Face ID working, February 2026 security patch; listed bugs include lock-screen delay and read-mode delay.",
+    "Maintainer changelog explicitly says Sweetin boot behavior is unknown. This project targets sweet only; do not assume Sweetin compatibility.",
+    "A linked installation guide is dated 2025-05-24 and predates this March 2026 Android 16 port. Do not use it as authoritative install instructions for this release without maintainer confirmation.",
+    "Telegram post also lists Google Drive mirror ID 1o_teliQq6llEWEnQmP-DQw32Z9PDGpOG, but this audit has not downloaded or hashed it."
   ]
 }
