@@ -46,3 +46,7 @@ Temuan repositori kandidat device tree, kernel, vendor, dan penghalang porting t
 ## Audit lanjutan keamanan sumber
 
 Hasil pemeriksaan skrip port, pengunduh donor, dan installer: [`docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md`](docs/AUDIT-LANJUTAN-KEAMANAN-SUMBER.md). Status terbaru sumber publik: [`docs/STATUS-SUMBER-TERBARU.md`](docs/STATUS-SUMBER-TERBARU.md). Alternatif Android 17 yang memiliki paket dan checksum resmi (bukan HyperOS): [`docs/ALTERNATIF-ANDROID17-CRDROID.md`](docs/ALTERNATIF-ANDROID17-CRDROID.md). Status tetap HOLD; jangan build atau flash sebelum sumber dan risiko diperbaiki. Audit kode kandidat tambahan: [`docs/AUDIT-KEAMANAN-SKRIP-PORT-KANDIDAT.md`](docs/AUDIT-KEAMANAN-SKRIP-PORT-KANDIDAT.md).
+
+## Baseline Android 17 untuk sweet
+
+Hasil pemeriksaan menemukan rilis crDroid 17.0 untuk Redmi Note 10 Pro (`sweet`) dan referensi device tree/common/kernel Android 17. Ini baseline AOSP pihak ketiga, **bukan HyperOS 4**. Rincian commit, batas kompatibilitas, dan dependensi proprietary: [docs/BASELINE-ANDROID17-CRDROID-SWEET.md](docs/BASELINE-ANDROID17-CRDROID-SWEET.md).
