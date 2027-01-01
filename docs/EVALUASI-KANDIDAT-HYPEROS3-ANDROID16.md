@@ -146,3 +146,23 @@ Ditemukan dan dibaca beberapa repositori publik untuk perangkat `sweet`:
 Tidak ada repositori di atas yang dapat menggantikan donor Garnet ID, vendor port, atau source Strix yang benar-benar digunakan oleh maintainer. Menggabungkan device tree AOSP, vendor LineageOS, dan kernel Strix tanpa pemetaan partisi, ABI, modules, sepolicy, init, firmware, dan boot image akan berisiko menghasilkan ROM gagal boot atau merusak data.
 
 Karena itu, `sources.lock.json` sengaja tetap tidak diisi dengan tebakan. Preflight harus tetap gagal/HOLD sampai sumber tepat, commit, lisensi/izin, dan checksum arsip aktual tersedia. Tidak ada build ROM yang dijalankan dari campuran source yang belum terbukti cocok.
+
+
+## Pembaruan basis resmi Garnet Indonesia (pemeriksaan 2027-01-01)
+
+Pencarian GitHub menemukan metadata firmware resmi Garnet Indonesia yang lebih baru daripada basis port Sweet yang tercatat:
+
+- `OS3.0.1.0.WNRIDXM` — Android 16; metadata rilis mencantumkan recovery ZIP dan fastboot TGZ.
+- `OS3.0.3.0.WNRIDXM` — Android 16; metadata fastboot mencantumkan build bertanggal 2026-03-19.
+- `OS3.0.301.0.WNRIDXM` — Android 16; metadata fastboot mencantumkan build bertanggal 2026-05-14.
+- `OS3.0.302.0.WNRIDXM` — Android 16; metadata fastboot mencantumkan build bertanggal 2026-07-30.
+- `OS3.0.303.0.WNRIDXM` — Android 16; metadata fastboot mencantumkan build bertanggal 2026-10-28.
+
+Sumber metadata dan tautan firmware resmi tercantum pada repositori XiaomiFirmwareUpdater:
+https://github.com/XiaomiFirmwareUpdater/xmfirmwareupdater.github.io/tree/main/pages/hyperos/updates/garnet
+
+**Peringatan kompatibilitas:** seluruh paket di atas adalah firmware untuk perangkat `garnet` (Redmi Note 13 Pro 5G / POCO X6 5G), bukan untuk `sweet`. Paket ini hanya dapat dipertimbangkan sebagai basis donor setelah maintainer port mengonfirmasi basis dan metode ekstraksi. Jangan pernah flash firmware Garnet ke Redmi Note 10 Pro.
+
+Port Sweet yang sudah ditemukan masih tercatat memakai basis `OS3.0.1.0.WNRIDXM` Garnet ID dan kernel Strix 4.14.356. Tidak ditemukan repositori publik GitHub yang dapat diikat secara meyakinkan ke akun `@mhddonip` atau sumber lengkap port tersebut. Pencarian repositori dan kode tidak menghasilkan source tree HyperOS Sweet yang dapat dibangun.
+
+Konsekuensi: versi Garnet lebih baru tidak otomatis berarti port Sweet lebih baru atau aman diperbarui. Jangan mengganti donor, vendor, kernel, firmware, atau recovery berdasarkan nomor versi semata.
