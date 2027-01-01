@@ -24,6 +24,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate repository tooling and JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/check_source_manifest.py
+          python3 -m json.tool sources.lock.json >/dev/null
+          echo "PASS: validator syntax and source manifest JSON are valid."
+
       - name: Validate source manifest
         shell: bash
         run: |
