@@ -67,3 +67,22 @@ Artinya:
 | Play Integrity | Belum dapat dijanjikan; perlu pengujian perangkat nyata |
 
 Build HyperOS 4 tetap **HOLD**. Jangan mengubah status menjadi siap build sebelum base/donor, vendor, hak penggunaan, checksum, dan seluruh dependensi terkunci serta lolos pemeriksaan. Tidak ada ZIP HyperOS 4 yang dihasilkan oleh audit ini.
+
+
+## 5. Pemeriksaan kanal pembaruan perangkat
+
+Kanal publik Redmi Note 10 Pro | Updates diperiksa langsung:
+https://t.me/s/RedmiNote10ProChannel?before=2761
+
+Kanal tersebut menampilkan beberapa ROM Android 17 untuk `sweet`, antara lain MistOS v5 Alpha (disebut official), DerpFest AOSP, VoltageOS, PixelOS 17, ProjectInfinityX, AyakaUI, dan ShinkaiProject. Ini memperkuat bahwa pengembangan Android 17 untuk sweet memang ada. Namun, daftar yang diperiksa **tidak menampilkan rilis HyperOS 4 yang dapat diverifikasi**.
+
+Kanal yang sama menampilkan:
+- HyperOS Global OS3.0.5.0 port berbasis Android 15.
+- Port CraftyOS/HyperOS berbasis Android 16.
+- ROM Android 17 berbasis AOSP.
+
+Jadi jangan menyamakan HyperOS 3/Android 15 atau port Android 16 dengan HyperOS 4/Android 17. Nama perangkat juga perlu diperiksa: `sweet` dan `sweetin` disebut bersama di beberapa posting, sedangkan target proyek ini dikunci ke `sweet` (M2101K6G).
+
+## 6. Kesimpulan pembaruan
+
+Pencarian lanjutan menemukan beberapa basis Android 17 AOSP yang lebih nyata untuk sweet, tetapi belum menemukan arsip HyperOS 4 yang sumbernya, checksum, partisi, vendor, dan instruksi maintainer dapat diverifikasi. Proyek HyperOS 4 tetap HOLD; jangan mengganti target diam-diam menjadi AOSP atau HyperOS 3.
