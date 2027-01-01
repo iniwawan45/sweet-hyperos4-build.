@@ -1,0 +1,65 @@
+# Evaluasi kandidat HyperOS 3 Android 16 tambahan — Sweet
+
+Tanggal evaluasi: 2027-01-01
+Target proyek: Redmi Note 10 Pro Global/Indonesia, model yang dilaporkan M2101K6G, codename sweet, firmware V14.0.2.0.TKFIDXM.
+
+## Kandidat A — port Indonesia OS3.0.1.0.WNRIDXM
+
+Posting kanal Redmi Note 10 Pro Updates tanggal 5 Maret 2026:
+https://t.me/s/RedmiNote10ProChannel?q=%23HyperOS
+
+Paket:
+- Nama: Garnet_ID_Global-OS3.0.1.0.WNRIDXM-16.0-Sweet-Sweet.zip
+- SourceForge: https://sourceforge.net/projects/interstellar-project/files/ROM/Sweet/HyperOS%203.0/
+- Basis yang dinyatakan: HyperOS 3 Garnet Indonesia
+- Kernel default yang dinyatakan: Strix 4.14.356
+- Maintainer/port: @mhddonip
+- Recovery yang direkomendasikan posting: OrangeFox R11.1_7 unofficial by Aryan
+
+Penilaian:
+- Paling dekat dari sisi region karena rilis berlabel ID/WNRIDXM dan basis Garnet Indonesia.
+- Tetap port komunitas, bukan firmware resmi Xiaomi untuk sweet.
+- Changelog dan installer perlu dikonfirmasi khusus rilis.
+- Arsip 4.5 GB pernah tercatat di SourceForge, tetapi bytes ZIP, SHA-256, struktur partisi, assert, firmware requirements, izin, dan kesesuaian perangkat belum diverifikasi.
+- Changelog maintainer sebelumnya menyebut Sweetin belum diketahui apakah boot. Proyek ini hanya mengunci target sweet.
+
+## Kandidat B — CraftyOS / XiaomiEU OS3.0.306.0.WNRCNXM
+
+Posting kanal:
+https://t.me/s/RedmiNote10ProChannel?q=%23HyperOS
+Download yang ditautkan:
+https://pixeldrain.com/u/zEFyHvxK
+Changelog:
+https://telegra.ph/OS303060-EU-Changelog-08-22
+
+Catatan posting tanggal 22 Agustus 2026:
+- HyperOS 3 Android 16 port, label OS3.0.306.0.WNRCNXM.
+- Paket bernama xiaomi.eu_SWEET_OS3.0.306.0.WNRCNXM_16.zip.
+- Basis disebut Garnet; changelog menyebut Garnet Base dan Fully RW.
+- KernelSU 3.2.0 dan Strix Interstellar disebut default.
+- Bug yang diumumkan: AOD kustom hanya bekerja di lock screen, lag scrolling pada sebagian aplikasi, crash Bluetooth extension.
+- Kredit vendor: @llxcd_EG; kernel: @Mhddonip; overlay fix: @maxmaxim59; tester disebut dalam posting.
+
+Penilaian:
+- Lebih baru daripada Kandidat A, tetapi merupakan paket China/XiaomiEU (WNRCNXM), bukan ID.
+- Metadata Pixeldrain menampilkan nama file, tetapi ukuran/checksum dan isi ZIP tidak berhasil diverifikasi lewat pemeriksaan ini.
+- Changelog singkat bukan dokumentasi instalasi lengkap.
+- Tidak boleh menganggapnya lebih cocok untuk firmware Indonesia hanya karena tanggalnya lebih baru.
+- Tidak boleh flash sampai maintainer mengonfirmasi device target tepat M2101K6G/sweet, prasyarat firmware Sweet/ID, recovery, dan langkah instalasi khusus rilis.
+
+## Sumber perangkat Android 16 yang ditemukan
+
+- LineageOS device metadata mengidentifikasi M2101K6G sebagai Redmi Note 10 Pro Global dengan codename sweet dan mencantumkan firmware Indonesia V14.0.2.0.TKFIDXM: https://github.com/LineageOS/lineage_wiki/blob/main/_data/devices/sweet_variant1.yml
+- Aplikasi maintainer Axion yang disetujui pada 13 Juli 2026 mengajukan device tree https://github.com/CandyTrees/device_xiaomi_sweet, kernel https://github.com/tbyool/android_kernel_xiaomi_sm6150, dan vendor https://github.com/CandyTrees/vendor_xiaomi_sweet. Ini bukti kandidat sumber AOSP/maintainer, bukan bukti bahwa ketiganya adalah source port HyperOS atau telah diuji bersama dengan paket port Garnet.
+- Kernel AGNI Reforged mengiklankan dukungan Sweet Android 14–17: https://github.com/MasMasBertelur/los_kernel_xiaomi_sm6150/releases. Itu kernel LineageOS-based dan tidak otomatis dapat menggantikan kernel Strix yang dipaketkan oleh port HyperOS.
+
+## Keputusan
+
+Belum ada kandidat yang lolos gerbang instalasi:
+1. Tidak ada ZIP yang berhasil diunduh dan diperiksa byte-per-byte.
+2. Tidak ada SHA-256 tepercaya yang dicocokkan.
+3. Belum ada bukti prasyarat firmware Indonesia dan recovery untuk M2101K6G.
+4. Source AOSP yang diajukan maintainer bukan source port HyperOS dan tidak boleh dimasukkan ke manifest sebagai donor HyperOS.
+5. Belum ada hasil boot-test independen yang dapat diverifikasi pada perangkat pengguna.
+
+**Rekomendasi audit:** pertahankan Kandidat A sebagai kandidat utama karena regional ID, dan Kandidat B sebagai pembanding teknis saja. Jangan flash keduanya sebelum seluruh pemeriksaan selesai. Tidak ada ROM hasil build dari repositori ini.
